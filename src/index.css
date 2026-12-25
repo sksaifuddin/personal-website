@@ -1,8 +1,11 @@
 :root {
-  --background: #ffffff;
+  --background: #f6f8fb;
   --text: #1a1a1a;
   --text-soft: #3a3a3a;
-  --muted: #737373;
+  --muted: #676b70;
+  --blue-light: #55748d;
+  --blue-deep: #22303d;
+  --blue-pale: #93aec4;
   --font-body: InterVariable, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-playful: Mali, var(--font-body);
 }
@@ -20,6 +23,29 @@ body {
   line-height: 1.6;
   letter-spacing: -0.011em;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Pearl background: whites with a hint of cool grey, like light on satin. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 0%, #ffffff, transparent),
+    radial-gradient(ellipse 60% 60% at 100% 100%, #e3eaf2, transparent),
+    linear-gradient(125deg, #fdfdfe 0%, #eff3f8 38%, #fcfdfe 58%, #e9eef5 100%);
+}
+
+/* The shine: a soft band of light that drifts slowly across the page. */
+body::after {
+  inset: -20% -60%;
+  background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.85) 50%, transparent 60%);
 }
 
 main {
@@ -53,7 +79,146 @@ p {
 
 .note {
   margin-top: 3rem;
-  color: var(--text);
+  color: var(--blue-deep);
+}
+
+.slashes,
+.cursor {
+  color: var(--blue-pale);
+}
+
+.meme {
+  position: relative;
+  width: min(100%, 17rem);
+  margin: 1.75rem 0 0;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgb(34 48 61 / 0.16);
+}
+
+.meme img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.meme figcaption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.6rem;
+  color: #fff;
+  font-family: var(--font-playful);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 5px #1d2731;
+}
+
+/* The name drifts from a dusty blue to a near-black one, a little per letter. */
+.letter {
+  color: color-mix(in oklab, var(--blue-deep) calc(var(--i) / var(--count) * 100%), var(--blue-light));
+}
+
+/* Small animations. The page's normal state is the finished one, so nothing
+   stays hidden if animations are off. */
+.word,
+.letter,
+.letter > span,
+.flag {
+  display: inline-block;
+}
+
+.word + .word {
+  margin-left: 0.35em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter {
+    animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: calc(var(--i) * 35ms);
+  }
+
+  .letter:hover > span {
+    animation: wiggle 0.5s ease-in-out;
+  }
+
+  .rise {
+    animation: rise 0.5s ease-out backwards;
+    animation-delay: calc(500ms + var(--i) * 120ms);
+  }
+
+  .flag {
+    transform-origin: 10% 90%;
+    animation: wave 4s ease-in-out 1.5s infinite;
+  }
+
+  body::after {
+    animation: sheen 16s ease-in-out infinite alternate;
+  }
+
+  .cursor {
+    animation: blink 1.1s steps(1) infinite;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em) scale(0.6) rotate(-8deg);
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    transform: translateY(-0.12em) rotate(-10deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* A quick wave, then a long rest. */
+@keyframes wave {
+  0%,
+  30%,
+  100% {
+    transform: rotate(0);
+  }
+  6%,
+  18% {
+    transform: rotate(14deg);
+  }
+  12%,
+  24% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes sheen {
+  from {
+    transform: translateX(-22%);
+  }
+  to {
+    transform: translateX(22%);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 520px) {
