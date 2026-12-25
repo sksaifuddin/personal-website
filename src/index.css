@@ -1,0 +1,63 @@
+:root {
+  --background: #ffffff;
+  --text: #1a1a1a;
+  --text-soft: #3a3a3a;
+  --muted: #737373;
+  --font-body: InterVariable, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-playful: Mali, var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 7rem 1.5rem 4rem;
+}
+
+h1,
+.note {
+  font-family: var(--font-playful);
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+h1 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.375rem, 9vw, 3.25rem);
+  line-height: 1.15;
+}
+
+p {
+  margin-top: 0.5rem;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.aside {
+  color: var(--muted);
+}
+
+.note {
+  margin-top: 3rem;
+  color: var(--text);
+}
+
+@media (max-width: 520px) {
+  main {
+    padding-top: 4rem;
+  }
+}
