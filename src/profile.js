@@ -3,7 +3,7 @@
 export const profile = {
   name: 'shaik saifuddin',
   intro: [
-    { text: 'a coding monkey', aside: '(software engineer)', rest: ', ai slave and a permanent noob' },
+    { text: 'a coding monkey', aside: '(software developer)', rest: ', ai slave and a permanent noob' },
     { text: 'originally from hyderabad, india\u00a0🇮🇳' },
     { text: 'now living in halifax, nova scotia', aside: '(up in the great white north)\u00a0🇨🇦' },
   ],
