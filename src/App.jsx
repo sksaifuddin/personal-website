@@ -12,7 +12,11 @@ const pages = {
   '/reading': { label: 'reading', Page: Reading, title: 'reading' },
 }
 
-const links = Object.entries(pages).map(([to, { label }]) => ({ to, label }))
+const links = [
+  ...Object.entries(pages).map(([to, { label }]) => ({ to, label })),
+  // The portfolio is a separate app, so this one loads as a new page.
+  { to: '/work', label: 'work', external: true },
+]
 
 export default function App() {
   const path = usePath()

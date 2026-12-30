@@ -1,3 +1,16 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/work",
+      "destination": "https://portfolio-one-sand-71.vercel.app/work"
+    },
+    {
+      "source": "/work/:path*",
+      "destination": "https://portfolio-one-sand-71.vercel.app/work/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }
