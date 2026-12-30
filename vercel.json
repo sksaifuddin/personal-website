@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/work",
-      "destination": "https://portfolio-one-sand-71.vercel.app/work"
+      "destination": "https://portfolio-ten-green-77.vercel.app/work"
     },
     {
       "source": "/work/:path*",
-      "destination": "https://portfolio-one-sand-71.vercel.app/work/:path*"
+      "destination": "https://portfolio-ten-green-77.vercel.app/work/:path*"
     },
     {
       "source": "/(.*)",
