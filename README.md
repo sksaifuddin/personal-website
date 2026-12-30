@@ -2,8 +2,8 @@
 
 A small React single-page app, built with Vite.
 
-- Content: `src/profile.js`
-- Layout: `src/App.jsx`
+- Content: `src/profile.js` (new articles go in `reading.items`)
+- Pages: `src/pages/`, one file per page; routes are listed in `src/App.jsx`
 - Styles: `src/index.css` (Inter variable font, from the `inter-ui` package)
 
 ```bash

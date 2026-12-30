@@ -13,4 +13,21 @@ export const profile = {
     bottom: 'acquire domains',
     alt: 'Joseph Ducreux’s 1793 self-portrait, smirking and pointing at you',
   },
+  // To add an article, put it at the top of `items`. Numbers are worked out on their own.
+  reading: {
+    teaser: 'first idea: a reading list',
+    title: 'worth reading twice',
+    blurb: 'things i read, loved and want to come back to. help yourself.',
+    next: 'still reading. check back soon',
+    items: [
+      {
+        title: 'How to Do Great Work',
+        author: 'Paul Graham',
+        year: 2023,
+        url: 'https://paulgraham.com/greatwork.html',
+        saved: 'dec 2026',
+        note: 'loved it. definitely coming back to this one.',
+      },
+    ],
+  },
 }

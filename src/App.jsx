@@ -1,50 +1,33 @@
+import { useEffect } from 'react'
 import { profile } from './profile.js'
-import ducreux from './assets/ducreux.jpg'
+import { usePath } from './router.jsx'
+import Nav from './components/Nav.jsx'
+import Home from './pages/Home.jsx'
+import Reading from './pages/Reading.jsx'
+import NotFound from './pages/NotFound.jsx'
 
-// Splits the name into letters so each one can pop in and wiggle on its own.
-function BouncyName({ name }) {
-  let index = 0
-  return (
-    <h1 aria-label={name} style={{ '--count': name.replaceAll(' ', '').length - 1 }}>
-      {name.split(' ').map((word) => (
-        <span className="word" aria-hidden="true" key={word}>
-          {[...word].map((letter, i) => (
-            <span className="letter" style={{ '--i': index++ }} key={i}>
-              <span>{letter}</span>
-            </span>
-          ))}
-        </span>
-      ))}
-    </h1>
-  )
+// To add a page: make it in src/pages, then list it here. `label` puts it in the menu.
+const pages = {
+  '/': { label: 'home', Page: Home },
+  '/reading': { label: 'reading', Page: Reading, title: 'reading' },
 }
 
+const links = Object.entries(pages).map(([to, { label }]) => ({ to, label }))
+
 export default function App() {
-  const [before, after] = profile.note.split('//')
+  const path = usePath()
+  const { Page, title } = pages[path] ?? { Page: NotFound, title: 'not found' }
+
+  useEffect(() => {
+    document.title = title ? `${title} · Shaik Saifuddin` : 'Shaik Saifuddin'
+  }, [title])
+
   return (
-    <main>
-      <BouncyName name={profile.name} />
-      {profile.intro.map(({ text, aside, rest, flag }, i) => (
-        <p className="rise" style={{ '--i': i }} key={text}>
-          {text}
-          {aside && <> <span className="aside">{aside}</span></>}
-          {rest}
-          {flag && <>{'\u00a0'}<span className="flag">{flag}</span></>}
-        </p>
-      ))}
-      <p className="note rise" style={{ '--i': profile.intro.length + 1 }}>
-        {before}
-        <span className="slashes">//</span>
-        {after}
-        <span className="cursor" aria-hidden="true">_</span>
-      </p>
-      <figure className="meme rise" style={{ '--i': profile.intro.length + 2 }}>
-        <img src={ducreux} alt={profile.meme.alt} width="598" height="760" />
-        <figcaption>
-          <span>{profile.meme.top}</span>
-          <span>{profile.meme.bottom}</span>
-        </figcaption>
-      </figure>
-    </main>
+    <>
+      <Nav links={links} path={path} />
+      <main key={path}>
+        <Page profile={profile} />
+      </main>
+    </>
   )
 }
